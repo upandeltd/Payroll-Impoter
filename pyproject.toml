@@ -1,0 +1,14 @@
+[project]
+name = "tsh_payroll_tools"
+authors = [
+    { name = "Upande", email = "wycliffe@upande.com" }
+]
+description = "Payroll data importer for The Social House"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
