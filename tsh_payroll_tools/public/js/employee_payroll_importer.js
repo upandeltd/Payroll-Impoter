@@ -1,17 +1,17 @@
 /**
  * TSH Payroll Details Importer
- * Adds a "Payroll Details Importer" button to the Employee form.
+ * Adds a "Payroll Details Importer" button to the Employee list view.
  * The button opens a two-step dialog: analyse the uploaded file,
  * show a summary + warnings, then confirm to start the Data Import.
  */
 
-frappe.ui.form.on("Employee", {
-	refresh(frm) {
-		frm.add_custom_button(__("Payroll Details Importer"), () => {
+frappe.listview_settings["Employee"] = {
+	onload(listview) {
+		listview.page.add_inner_button(__("Payroll Details Importer"), () => {
 			_open_importer_dialog();
 		});
 	},
-});
+};
 
 // ── Dialog ────────────────────────────────────────────────────────────────────
 

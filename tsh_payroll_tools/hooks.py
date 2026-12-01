@@ -5,6 +5,6 @@ app_description = "Monthly payroll data importer for The Social House"
 app_email = "wycliffe@upande.com"
 app_license = "mit"
 
-doctype_js = {
+doctype_list_js = {
     "Employee": "public/js/employee_payroll_importer.js"
 }
