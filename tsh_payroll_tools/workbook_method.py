@@ -18,6 +18,9 @@ Paymaster rules encoded here:
   PAYE         monthly bands less 2,400 personal relief (none for
                non-residents) less the employee's fixed insurance relief,
                rounded half-up. Secondary employment: flat 30%, no relief.
+  No pay       a month with zero gross (e.g. absent all month) carries no
+               SHIF, Housing Levy or Staff Welfare, so nothing is deducted,
+               remitted or carried forward (Paymaster, November 2026).
 
 Setup (Employee fields, salary components) runs on every migrate and only
 creates what is missing. The structure and its assignments are created on
@@ -135,6 +138,11 @@ PERSONAL_RELIEF = 2400
 SECONDARY_RATE = "0.30"
 HOUSING_BENEFIT_RATE = "0.15"
 
+# Rows that are skipped in a month with no pay. Gross is rounded first: earnings
+# that cancel out (salary less a full month's absence) leave a float residue.
+HAS_PAY = "round(gross_pay, 2) > 0"
+SKIPPED_WITHOUT_PAY = ("SHIF", "AHLE", "SWAF")
+
 
 # ── Formulas ──────────────────────────────────────────────────────────────────
 # HRMS formulas are single expressions with no local variables, so taxable pay
@@ -220,6 +228,9 @@ def structure_rows():
 	]
 	for row in earnings + deductions:
 		row["amount_based_on_formula"] = 1
+	for row in deductions:
+		if row["abbr"] in SKIPPED_WITHOUT_PAY:
+			row["condition"] = HAS_PAY
 	return earnings, deductions
 
 

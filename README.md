@@ -2,7 +2,16 @@
 
 Monthly payroll data importer for The Social House ERPNext instance.
 
-Adds a **Payroll Details Importer** button to the Employee form that transforms and imports a payroll Excel file into ERPNext via Data Import.
+## Payroll Details Importer
+
+**Employee list → Payroll Details Importer.** Upload the Paymaster payroll report exactly as exported (.xlsx), click **Analyze File**, then **Start Import**. The import runs as a standard Data Import (Update Existing Records) on Employee.
+
+- **Layout:** the headings row is found anywhere in the first 15 rows (title rows are skipped); cover sheets are skipped; blank, total, subtotal and "Department: …" rows are ignored.
+- **Employees:** matched by **Payroll No.** = Employee ID (case and extra spaces ignored). The name is only compared, as a warning.
+- **Columns:** mapped by `COLUMN_MAP` in `payroll_importer.py`, or by the Employee field's own label (e.g. *Basic Pay*). *HRA* and *Housing Allowance* both fill House Allowance; *BONUS* fills Employee Bonus.
+- **Values:** blank, `-` and spaces set the field to 0, so last month's amount is cleared. *Salary Arrears* and *Performance Bonus* are reset to 0 because the report has no column for them. Text in a number cell stops the import.
+- **Checks shown before importing:** draft salary slips, staff on the same salary structure missing from the file (optionally set their pay fields to 0), usual columns missing, amounts in columns that are not imported, Payroll No. not found, name mismatches.
+- Only employees whose values change are imported. **Analyze writes nothing.**
 
 ## Workbook Method payroll
 
